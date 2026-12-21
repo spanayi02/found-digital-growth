@@ -2250,3 +2250,64 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
   .care-tier { padding: 14px; }
   .care-tier-price strong { font-size: 1.5rem; }
 }
+
+/* ---------- Seasonal theme: Christmas across the public site (on while festiveOffer.active) ---------- */
+/* The brand purple gives way to pine green, holly red and gold; the admin keeps its usual colours. */
+:root[data-season="xmas"] { --acid: #155C3F; --acid-dark: #A3192A; --acid-light: #E9C46A; --ring: #155C3F;
+  --xmas-snow: radial-gradient(1.5px 1.5px at 40px 60px, #ffffffb3, transparent), radial-gradient(2.5px 2.5px at 110px 250px, #fffbe9e6, transparent), radial-gradient(3.5px 3.5px at 300px 120px, #fff, transparent), radial-gradient(1px 1px at 210px 170px, #ffffffb3, transparent), radial-gradient(2px 2px at 330px 40px, #fffbe9e6, transparent), radial-gradient(3px 3px at 80px 380px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 20px, #ffffffb3, transparent), radial-gradient(2px 2px at 260px 300px, #fffbe9e6, transparent), radial-gradient(4px 4px at 450px 330px, #fff, transparent);
+  --xmas-snow-size: 300px 260px, 420px 380px, 530px 470px; }
+:root[data-season="xmas"] .admin-shell, :root[data-season="xmas"] .admin-login { --acid: #3F35B5; --acid-dark: #2E2690; --acid-light: #A29BF6; --ring: #2E2690; }
+:root[data-season="xmas"] ::selection { background: var(--xmas-gold); color: var(--ink); }
+:root[data-season="xmas"] .button-accent:hover { background: #1E7A54; }
+:root[data-season="xmas"] :is(.site-header, .site-footer, .mobile-sheet-header) .wordmark span { color: var(--xmas-red); }
+
+/* Falling snow: one tall tile that drifts down, so only a transform animates. */
+:root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
+:root[data-season="xmas"] .lit-hero > .lit-hero-grid::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background-image: var(--xmas-snow); background-size: var(--xmas-snow-size); opacity: .55; animation: xmas-snowfall 24s linear infinite; }
+:root[data-season="xmas"] :is(.contact-shell, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy, .site-footer) { position: relative; overflow: hidden; isolation: isolate; }
+@keyframes xmas-snowfall { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 30px 260px, -40px 380px, 70px 470px; } }
+
+/* Dark heroes: warm red and pine glows instead of violet, gold italic headlines. */
+:root[data-season="xmas"] .lit-hero::before { background:
+  linear-gradient(118deg, transparent 22%, #ffffff09 31%, transparent 40%),
+  linear-gradient(118deg, transparent 44%, #E9C46A0d 50%, transparent 57%),
+  radial-gradient(55% 75% at 12% -8%, #165B4070, transparent 62%),
+  radial-gradient(42% 60% at 78% 58%, #C8102E33, transparent 70%); }
+:root[data-season="xmas"] .lit-hero h1 em { background: linear-gradient(95deg, #FFF3D1 0%, var(--xmas-gold) 55%, var(--xmas-gold-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-season="xmas"] .contact-intro h1 span { color: var(--xmas-red); }
+:root[data-season="xmas"] .contact-shell { background: radial-gradient(50% 60% at 0% 0%, #165B4055, transparent 70%), radial-gradient(40% 50% at 100% 100%, #C8102E26, transparent 70%), var(--ink); }
+:root[data-season="xmas"] .work-hero-frame-front { border-color: #E9C46A55; box-shadow: 0 40px 90px #000000cc, 0 0 60px #C8102E40; }
+:root[data-season="xmas"] .service-orbit-lines line, :root[data-season="xmas"] .service-emblem-dash { stroke: #E9C46A55; }
+:root[data-season="xmas"] .service-orbit-core i { border-color: #E9C46A66; background: linear-gradient(160deg, #1E7A54 0%, var(--xmas-green-deep) 100%); box-shadow: 0 0 0 10px #165B4026, 0 0 80px #165B4080; }
+:root[data-season="xmas"] .service-orbit-node:hover i { background: #16261e; }
+:root[data-season="xmas"] .service-orbit-core i::after { border-color: var(--xmas-gold); }
+:root[data-season="xmas"] .service-orbit-core:hover i { box-shadow: 0 0 0 10px #165B4033, 0 0 90px #165B40a6; }
+:root[data-season="xmas"] .service-emblem::before { background: radial-gradient(circle, #165B4099 0%, transparent 70%); }
+:root[data-season="xmas"] .service-emblem > span { color: var(--xmas-gold); }
+:root[data-season="xmas"] :is(.service-hero-panel .hero-panel-row.is-current, .price-summary-row.is-popular) { background: linear-gradient(90deg, #165B4055, transparent 80%); }
+
+/* Home hero: soft snow on the light background, kept behind the copy and artwork. */
+:root[data-season="xmas"] .home-hero::after { --xmas-snow: radial-gradient(1.5px 1.5px at 40px 60px, #c9d3dd, transparent), radial-gradient(2.5px 2.5px at 110px 250px, #b7c4d1, transparent), radial-gradient(3.5px 3.5px at 300px 120px, #a9b8c8, transparent), radial-gradient(1px 1px at 210px 170px, #c9d3dd, transparent), radial-gradient(2px 2px at 330px 40px, #b7c4d1, transparent), radial-gradient(3px 3px at 80px 380px, #a9b8c8, transparent), radial-gradient(1.5px 1.5px at 150px 20px, #c9d3dd, transparent), radial-gradient(2px 2px at 260px 300px, #b7c4d1, transparent), radial-gradient(4px 4px at 450px 330px, #a9b8c8, transparent); opacity: .7; }
+:root[data-season="xmas"] .home-hero-grid { position: relative; z-index: 1; }
+
+/* Call to action: pine and holly glow, gold eyebrow. */
+:root[data-season="xmas"] .cta-panel::before { background: radial-gradient(60% 90% at 0% 0%, #165B4080, transparent 70%), radial-gradient(50% 80% at 100% 100%, #C8102E4d, transparent 70%); }
+:root[data-season="xmas"] .cta-panel { box-shadow: 0 0 0 1px #E9C46A33 inset; }
+:root[data-season="xmas"] .cta-panel .eyebrow { color: var(--xmas-gold); }
+:root[data-season="xmas"] .cta-panel .eyebrow::before { content: "\2744\00a0\00a0"; }
+
+/* Footer: a line of snow resting on its top edge. */
+:root[data-season="xmas"] .site-footer::before { position: absolute; z-index: 1; top: -1px; right: 0; left: 0; height: 26px; content: ""; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26' viewBox='0 0 240 26'%3E%3Cpath fill='%23fffef9' d='M0 0h240v8c-10 0-14 6-22 6s-10-5-20-5-12 9-21 9-9-7-18-7-12 4-20 4-11-6-21-6-10 10-19 10-9-8-19-8-12 5-21 5-10-4-19-4-11 7-21 7S12 8 0 8z'/%3E%3C/svg%3E") repeat-x top / 240px 26px; filter: drop-shadow(0 3px 4px #0000002e); }
+:root[data-season="xmas"] .site-footer::after { opacity: .35; }
+:root[data-season="xmas"] .footer-top { padding-top: 120px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
+  :root[data-season="xmas"] .lit-hero > .lit-hero-grid::before { animation: none; }
+}
+:root[data-season="xmas"] .work-hero-stage::after { background: radial-gradient(ellipse at center, #C8102E40 0%, #165B4026 45%, transparent 72%); }
+@media (min-width: 761px) {
+  .home-offer { flex-wrap: nowrap; }
+  .home-offer span { white-space: nowrap; }
+  .home-offer b { flex: 0 0 auto; letter-spacing: .12em; white-space: nowrap; }
+}
