@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, History, MousePointerClick, SearchX, Sparkles } from "lucide-react";
 import { BeforeAfter } from "@/components/before-after";
 import { CTASection } from "@/components/cta-section";
+import { HomeOffer } from "@/components/home-offer";
 import { PageMotion } from "@/components/page-motion";
 import { ProjectCover } from "@/components/project-cover";
 import { SectionHeading } from "@/components/section-heading";
@@ -147,7 +148,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="site-container home-hero-grid">
           <div className="home-hero-copy">
             {festiveOffer.active
-              ? <Link className="home-offer" href={path("/pricing")}><b>{festiveOffer.label[locale]}</b><span>{festiveOffer.home[locale]}</span><ArrowRight aria-hidden="true" /></Link>
+              ? <HomeOffer locale={locale} href={path("/pricing")} />
               : <p className="home-hero-eyebrow">{t.eyebrow}</p>}
             <h1>{t.titleLead}<span>.</span><br /><em>{t.titleAccent}</em></h1>
             <p className="home-hero-lead">{t.lead}</p>
