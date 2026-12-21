@@ -14,20 +14,22 @@ export const festiveOffer = {
   label: { en: "Christmas Offer", el: "Χριστουγεννιάτικη προσφορά" },
   ends: { en: "Offer ends Wednesday 6 January", el: "Η προσφορά λήγει την Τετάρτη 6 Ιανουαρίου" },
   ribbon: {
-    en: ["Merry Christmas", "Websites from €499", "Up to €300 off every website", "€100 to €150 off every solution", "Ends 6 January"],
-    el: ["Καλά Χριστούγεννα", "Ιστοσελίδες από 499 €", "Έως 300 € έκπτωση σε κάθε ιστοσελίδα", "100 € έως 150 € έκπτωση σε κάθε λύση", "Λήγει στις 6 Ιανουαρίου"],
+    en: ["Merry Christmas", "Websites from €499", "€100 off every website", "€100 to €150 off every solution", "Ends 6 January"],
+    el: ["Καλά Χριστούγεννα", "Ιστοσελίδες από 499 €", "100 € έκπτωση σε κάθε ιστοσελίδα", "100 € έως 150 € έκπτωση σε κάθε λύση", "Λήγει στις 6 Ιανουαρίου"],
   },
   countdown: {
     en: { title: "Offer ends in", days: "days", hours: "hours", minutes: "min", seconds: "sec" },
     el: { title: "Η προσφορά λήγει σε", days: "ημέρες", hours: "ώρες", minutes: "λεπτά", seconds: "δευτ." },
   },
   save: { en: "Save", el: "Κερδίζετε" },
+  /** The offer line on the homepage hero, linking to pricing. */
+  home: { en: "Websites from €499 until 6 January", el: "Ιστοσελίδες από 499 € έως τις 6 Ιανουαρίου" },
 } as const;
 
 /** The lowest website package price, for "packages start at …" copy outside the pricing page. */
 export const startingPrice: Record<Locale, string> = festiveOffer.active
   ? { en: "€499", el: "499 €" }
-  : { en: "€699", el: "699 €" };
+  : { en: "€599", el: "599 €" };
 
 /** The lowest Website Care price, for "Website Care starts at …" copy outside the pricing page. */
 export const startingCare: Record<Locale, string> = festiveOffer.active

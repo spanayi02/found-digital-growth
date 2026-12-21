@@ -7,6 +7,7 @@ import { PageMotion } from "@/components/page-motion";
 import { ProjectCover } from "@/components/project-cover";
 import { SectionHeading } from "@/components/section-heading";
 import { getDictionary } from "@/lib/dictionaries";
+import { festiveOffer } from "@/lib/offers";
 import { localizePath, type Locale } from "@/lib/i18n";
 import { getDeployedProjects, getProcessSteps, getProjects, getServices } from "@/lib/localized-content";
 import { pageMetadata } from "@/lib/seo";
@@ -140,10 +141,12 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <main className="motion-page home-motion-page">
       <PageMotion />
-      <section className="hero home-hero">
+      <section className={`hero home-hero${festiveOffer.active ? " is-offer" : ""}`}>
         <div className="site-container home-hero-grid">
           <div className="home-hero-copy">
-            <p className="home-hero-eyebrow">{t.eyebrow}</p>
+            {festiveOffer.active
+              ? <Link className="home-offer" href={path("/pricing")}><b>{festiveOffer.label[locale]}</b><span>{festiveOffer.home[locale]}</span><ArrowRight aria-hidden="true" /></Link>
+              : <p className="home-hero-eyebrow">{t.eyebrow}</p>}
             <h1>{t.titleLead}<span>.</span><br /><em>{t.titleAccent}</em></h1>
             <p className="home-hero-lead">{t.lead}</p>
             <div className="home-hero-actions">
