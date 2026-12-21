@@ -2262,7 +2262,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 :root[data-season="xmas"] :is(.site-header, .site-footer, .mobile-sheet-header) .wordmark span { color: var(--xmas-red); }
 
 /* Falling snow: one tall tile that drifts down, so only a transform animates. */
-:root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
+:root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
 :root[data-season="xmas"] .lit-hero > .lit-hero-grid::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background-image: var(--xmas-snow); background-size: var(--xmas-snow-size); opacity: .55; animation: xmas-snowfall 24s linear infinite; }
 :root[data-season="xmas"] :is(.contact-shell, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy, .site-footer) { position: relative; overflow: hidden; isolation: isolate; }
 @keyframes xmas-snowfall { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 30px 260px, -40px 380px, 70px 470px; } }
@@ -2286,9 +2286,6 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 :root[data-season="xmas"] .service-emblem > span { color: var(--xmas-gold); }
 :root[data-season="xmas"] :is(.service-hero-panel .hero-panel-row.is-current, .price-summary-row.is-popular) { background: linear-gradient(90deg, #165B4055, transparent 80%); }
 
-/* Home hero: soft snow on the light background, kept behind the copy and artwork. */
-:root[data-season="xmas"] .home-hero::after { --xmas-snow: radial-gradient(1.5px 1.5px at 40px 60px, #c9d3dd, transparent), radial-gradient(2.5px 2.5px at 110px 250px, #b7c4d1, transparent), radial-gradient(3.5px 3.5px at 300px 120px, #a9b8c8, transparent), radial-gradient(1px 1px at 210px 170px, #c9d3dd, transparent), radial-gradient(2px 2px at 330px 40px, #b7c4d1, transparent), radial-gradient(3px 3px at 80px 380px, #a9b8c8, transparent), radial-gradient(1.5px 1.5px at 150px 20px, #c9d3dd, transparent), radial-gradient(2px 2px at 260px 300px, #b7c4d1, transparent), radial-gradient(4px 4px at 450px 330px, #a9b8c8, transparent); opacity: .7; }
-:root[data-season="xmas"] .home-hero-grid { position: relative; z-index: 1; }
 
 /* Call to action: pine and holly glow, gold eyebrow. */
 :root[data-season="xmas"] .cta-panel::before { background: radial-gradient(60% 90% at 0% 0%, #165B4080, transparent 70%), radial-gradient(50% 80% at 100% 100%, #C8102E4d, transparent 70%); }
@@ -2302,7 +2299,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 :root[data-season="xmas"] .footer-top { padding-top: 120px; }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .home-hero, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
+  :root[data-season="xmas"] :is(.contact-shell, .cta-panel, .site-footer, .growth-model, .journeys-section, .result-section, .maintenance-policy)::after,
   :root[data-season="xmas"] .lit-hero > .lit-hero-grid::before { animation: none; }
 }
 :root[data-season="xmas"] .work-hero-stage::after { background: radial-gradient(ellipse at center, #C8102E40 0%, #165B4026 45%, transparent 72%); }
@@ -2311,3 +2308,36 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
   .home-offer span { white-space: nowrap; }
   .home-offer b { flex: 0 0 auto; letter-spacing: .12em; white-space: nowrap; }
 }
+
+/* ---------- Home hero, Christmas edition: a winter night with real falling snow ---------- */
+.snowfall { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.home-hero.is-offer { position: relative; isolation: isolate; color: #f6f1e6; background:
+  radial-gradient(60% 70% at 85% 10%, #C8102E2e, transparent 70%),
+  radial-gradient(55% 75% at 0% 100%, #1E7A5447, transparent 70%),
+  radial-gradient(40% 40% at 60% 55%, #E9C46A12, transparent 70%),
+  linear-gradient(180deg, #08130f 0%, #0c1d16 60%, #0f251c 100%); }
+/* A soft drift of snow settling along the bottom of the hero. */
+.home-hero.is-offer::after { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; height: 120px; content: ""; pointer-events: none; background: radial-gradient(80% 100% at 50% 100%, #ffffff14, transparent 70%); }
+.home-hero.is-offer .home-hero-grid, .home-hero.is-offer .home-hero-footnote { position: relative; z-index: 1; }
+.home-hero.is-offer .home-hero-copy h1 { color: #fbf7ee; }
+.home-hero.is-offer .home-hero-copy h1 span { color: var(--xmas-red); }
+.home-hero.is-offer .home-hero-copy h1 em { background: linear-gradient(95deg, #FFF3D1 0%, var(--xmas-gold) 55%, var(--xmas-gold-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.home-hero.is-offer .home-hero-lead { color: #c9c6bb; }
+.home-hero.is-offer .button-dark { background: var(--xmas-cream); color: #0b1a14; }
+.home-hero.is-offer .button-dark:hover { background: #fff; }
+.home-hero.is-offer .button-outline { border-color: #ffffff55; color: #f6f1e6; }
+.home-hero.is-offer .button-outline:hover { border-color: var(--xmas-gold); background: #ffffff0d; }
+.home-hero.is-offer .home-service-index div { border-color: #ffffff1f; }
+.home-hero.is-offer .home-service-index span { color: var(--xmas-gold); }
+.home-hero.is-offer .home-service-index strong { color: #e9e5da; }
+.home-hero.is-offer .home-hero-footnote { border-color: #ffffff1f; color: #8f9a93; }
+.home-hero.is-offer .home-offer { border-color: #E9C46A59; background: #ffffff0d; color: #f6f1e6; box-shadow: none; backdrop-filter: blur(6px); }
+.home-hero.is-offer .home-offer:hover { border-color: var(--xmas-gold); background: #ffffff14; box-shadow: 0 12px 30px #00000040; }
+.home-hero.is-offer .home-offer svg { color: var(--xmas-gold); }
+/* The collage cards sit in the night, lit warmly from behind. */
+.home-hero.is-offer .home-hero-art::before { position: absolute; z-index: 0; inset: 12% 6% 4% 10%; content: ""; border-radius: 50%; background: radial-gradient(closest-side, #E9C46A26, transparent); filter: blur(20px); }
+.home-hero.is-offer :is(.home-growth-card, .home-analytics-card) { border-color: #ffffff; box-shadow: 0 30px 60px #00000066; }
+.home-hero.is-offer .home-screen { border-color: #ffffff2e; box-shadow: 0 40px 90px #000000aa; }
+.home-hero.is-offer .home-brand-card { box-shadow: 0 30px 60px #00000080, 0 0 0 1px #ffffff1f; }
+.home-hero.is-offer :is(.home-growth-card, .home-analytics-card) { color: #0b0b0d; }
+.home-hero.is-offer .home-growth-bars i:nth-child(2) { background: var(--xmas-gold); }

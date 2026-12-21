@@ -6,6 +6,7 @@ import { CTASection } from "@/components/cta-section";
 import { PageMotion } from "@/components/page-motion";
 import { ProjectCover } from "@/components/project-cover";
 import { SectionHeading } from "@/components/section-heading";
+import { Snowfall } from "@/components/snowfall";
 import { getDictionary } from "@/lib/dictionaries";
 import { festiveOffer } from "@/lib/offers";
 import { localizePath, type Locale } from "@/lib/i18n";
@@ -142,6 +143,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <main className="motion-page home-motion-page">
       <PageMotion />
       <section className={`hero home-hero${festiveOffer.active ? " is-offer" : ""}`}>
+        {festiveOffer.active && <Snowfall />}
         <div className="site-container home-hero-grid">
           <div className="home-hero-copy">
             {festiveOffer.active
