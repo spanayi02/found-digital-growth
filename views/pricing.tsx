@@ -241,11 +241,9 @@ export function PricingView({ locale }: { locale: Locale }) {
   const t = resolved(locale);
   const was = (price?: string) => price ? <s className="price-was"><span className="sr-only">{t.offer.was}: </span>{price}</s> : null;
   const save = (regular: string | undefined, now: string) => regular ? <span className="save-chip">{savingLabel(locale, regular, now)}</span> : null;
-  const ribbon = festiveOffer.ribbon[locale];
   const contactPath = getDictionary(locale).pricing.contactPath;
   return <main className="motion-page pricing-motion-page"><PageMotion /><PageTracker event="pricing_view" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema(locale)).replace(/</g, "\\u003c") }} />
-    {festiveOffer.active && <div className="offer-ribbon"><div className="offer-ribbon-track">{[0, 1].map((copyIndex) => <p key={copyIndex} aria-hidden={copyIndex === 1 || undefined}>{[...ribbon, ...ribbon].map((item, i) => <span key={i}>{item}</span>)}</p>)}</div></div>}
     <section className={`lit-hero pricing-lit-hero${festiveOffer.active ? " is-offer" : ""}`}><div className="site-container lit-hero-grid">
       <div>{festiveOffer.active ? <p className="offer-badge"><b>{festiveOffer.label[locale]}</b><span>{festiveOffer.ends[locale]}</span></p> : <p className="eyebrow">{t.eyebrow}</p>}<h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{festiveOffer.active ? t.offer.lead : t.lead}</p>{festiveOffer.active && <OfferCountdown endsAt={festiveOffer.endsAt} labels={festiveOffer.countdown[locale]} />}</div>
       <div className="price-summary">

@@ -22,6 +22,8 @@ export const festiveOffer = {
     el: { title: "Η προσφορά λήγει σε", days: "ημέρες", hours: "ώρες", minutes: "λεπτά", seconds: "δευτ." },
   },
   save: { en: "Save", el: "Κερδίζετε" },
+  /** The offer line on the homepage hero, linking to pricing. */
+  home: { en: "Websites from €499 until 6 January", el: "Ιστοσελίδες από 499 € έως τις 6 Ιανουαρίου" },
 } as const;
 
 /** The lowest website package price, for "packages start at …" copy outside the pricing page. */

@@ -4,6 +4,7 @@ import { Analytics } from "@/components/analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { AttributionTracker } from "@/components/attribution-tracker";
 import { CookieConsent } from "@/components/cookie-consent";
+import { OfferRibbon } from "@/components/offer-ribbon";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -194,6 +195,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
 
         <ScrollToTop />
         <SiteHeader locale={locale} copy={t.header} />
+        <OfferRibbon locale={locale} />
 
         <div id="main-content">{children}</div>
 
