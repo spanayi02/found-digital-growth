@@ -42,7 +42,8 @@ export function Snowfall({ density = 1 }: { density?: number }) {
     const resize = () => {
       const rect = canvas.parentElement?.getBoundingClientRect();
       if (!rect) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      // Snow is soft, so it does not need the full screen resolution; this keeps the canvas light on phones.
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * ratio);
