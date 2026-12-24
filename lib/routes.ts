@@ -6,7 +6,7 @@ import { localizePath, parsePath, type Locale } from "@/lib/i18n";
 export const staticPaths = ["/", "/services", "/work", "/pricing", "/free-audit", "/free-prototype", "/book", "/articles", "/about", "/faq", "/contact", "/privacy", "/terms"] as const;
 export const serviceSlugs = ["web-design", "local-seo", "google-business", "website-care", "analytics", "conversion-design", "automation"] as const;
 export const projectSlugs = ["aura-dental", "nova-estates", "vela-studio"] as const;
-export const articleSlugs = ["website-vs-social-media", "website-cost-cyprus", "wix-vs-professional-website", "signs-website-losing-customers"] as const;
+export const articleSlugs = ["website-security-small-business", "website-vs-social-media", "website-cost-cyprus", "wix-vs-professional-website", "signs-website-losing-customers"] as const;
 
 export const publicPaths: readonly string[] = [
   ...staticPaths,
