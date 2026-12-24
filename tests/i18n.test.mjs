@@ -72,8 +72,8 @@ test("prices and terms in Greek match the English pricing", async () => {
     readFile(new URL("../views/pricing.tsx", import.meta.url), "utf8"),
     readFile(new URL("../lib/faqs-el.ts", import.meta.url), "utf8"),
   ]);
-  // Regular and Black Friday prices, then Website Care.
-  for (const [en, el] of [["€699", "699 €"], ["€899", "899 €"], ["€1,099", "1.099 €"], ["€599", "599 €"], ["€49", "49 €"], ["€69", "69 €"], ["€119", "119 €"]]) {
+  // Regular and Christmas prices, then Website Care.
+  for (const [en, el] of [["€699", "699 €"], ["€799", "799 €"], ["€999", "999 €"], ["€599", "599 €"], ["€899", "899 €"], ["€49", "49 €"], ["€69", "69 €"], ["€119", "119 €"]]) {
     assert.ok(pricing.includes(`"${en}"`) && pricing.includes(`"${el}"`), `${en} / ${el}`);
   }
   // The FAQ's starting price comes from the offer settings, shared with the English answer.
