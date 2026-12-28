@@ -2190,7 +2190,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 
 .save-chip { display: inline-flex; align-self: center; align-items: center; gap: 6px; width: max-content; border-radius: 999px; background: var(--xmas-green); color: var(--xmas-cream); padding: 5px 11px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .save-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--xmas-gold); box-shadow: 0 0 8px var(--xmas-gold); }
-.solution-price .save-chip { margin-left: 4px; }
+.solution-price .save-chip { margin-left: 4px; color: var(--xmas-cream); }
 
 @media (max-width: 760px) {
   .offer-badge { flex-direction: column; align-items: flex-start; gap: 10px; border: 0; background: none; padding: 0; }

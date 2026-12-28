@@ -41,6 +41,82 @@ const contactCta: ArticleCta = {
 // and its slug in lib/routes.ts: the index, sitemap and article pages pick it up.
 export const articles: Article[] = [
   {
+    slug: "website-security-small-business",
+    title: "Is your website easy to hack? 8 checks for small businesses in Cyprus",
+    seoTitle: "Website Security for Small Businesses in Cyprus: 8 Checks",
+    description: "Small businesses are the easiest targets online. Eight plain checks, from the admin login to backups and contact forms, that keep a Cyprus business website safe.",
+    eyebrow: "Security",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    readingMinutes: 6,
+    body: (
+      <>
+        <p className="article-lead">
+          Most attacks on websites are not aimed at anyone in particular. Automated tools scan the internet for anything that is out of date or left open, and small business sites are often both. Verizon&apos;s 2025 Data Breach Investigations Report found ransomware in 88% of the breaches it studied at small and medium-sized businesses, against 39% at larger organisations.
+        </p>
+        <p>
+          Cyprus does better than most: according to Eurostat figures reported by the Cyprus Mail, 12.9% of Cypriot enterprises had an ICT security incident with consequences, against an EU average of 21.5%. That is still more than one business in ten. The good news is that the checks below stop most of the common problems, and none of them needs a security expert.
+        </p>
+
+        <h2>1. The admin area is really locked</h2>
+        <p>
+          Hiding the login page is not protection. Every admin page, and every action behind it, should check on the server that the person is signed in and allowed to do it. Ask whoever built your site a simple question: if someone types /admin or changes a number in the address bar, what happens?
+        </p>
+
+        <h2>2. The login cannot be guessed</h2>
+        <p>
+          Use a long, unique password and turn on two-step verification wherever the platform offers it. A good login also slows down repeated wrong attempts, so a bot cannot try thousands of passwords in a minute.
+        </p>
+
+        <h2>3. Everything is up to date</h2>
+        <p>
+          Old plugins and themes are the most common way into small business sites, especially on WordPress. Updates should happen every month, not when something breaks. This is the main job of a <Link href="/services/website-care">website care plan</Link>.
+        </p>
+
+        <h2>4. There is a backup you can restore</h2>
+        <p>
+          A backup only counts if it is stored away from the website and someone has tested putting it back. If ransomware or a mistake wipes the site, a recent backup turns a disaster into an afternoon.
+        </p>
+
+        <h2>5. Forms check what people send</h2>
+        <p>
+          Contact and booking forms are open to anyone, so they should reject what does not fit: scripts typed into a name field, impossible quantities, files that pretend to be photos. They should also be protected against spam bots, or your inbox fills up and real enquiries get lost.
+        </p>
+
+        <h2>6. No passwords or keys are in the code</h2>
+        <p>
+          API keys and passwords belong in the hosting settings, never in the website&apos;s files, the browser or a public code repository. Anyone who opens the browser&apos;s developer tools can read what the browser receives.
+        </p>
+
+        <h2>7. Prices and payments are checked on the server</h2>
+        <p>
+          If your site takes orders or payments, the price must be worked out on the server, and payment confirmations must be verified with the payment provider. Anything the browser sends can be edited before it is sent.
+        </p>
+
+        <h2>8. HTTPS and security headers are on</h2>
+        <p>
+          The padlock in the address bar is the minimum. Behind it, a few settings tell browsers not to load your site inside other sites and not to run scripts from places you did not approve. They cost nothing and close off whole families of attacks.
+        </p>
+
+        <h2>Where to start</h2>
+        <p>
+          You do not have to fix everything at once. Check the admin login, updates and backups first: they cover the most common incidents. If you are not sure where your site stands, our <Link href="/free-audit">free website audit</Link> includes the basics of security alongside speed, mobile and SEO.
+        </p>
+      </>
+    ),
+    faqs: [
+      ["Are small business websites really targeted by hackers?", "Yes, mostly by automated tools that scan for out-of-date software and weak logins rather than by people choosing a target. Verizon's 2025 Data Breach Investigations Report found ransomware in 88% of breaches at small and medium-sized businesses."],
+      ["How common are security incidents for businesses in Cyprus?", "According to Eurostat figures reported by the Cyprus Mail, 12.9% of enterprises in Cyprus had an ICT security incident with consequences, below the EU average of 21.5%."],
+      ["What is the most important thing to do first?", "Lock down the admin login with a strong password and two-step verification, keep the software updated and keep a tested backup stored away from the website."],
+    ],
+    sources: [
+      ["2025 Data Breach Investigations Report (Verizon)", "https://www.verizon.com/about/news/2025-data-breach-investigations-report"],
+      ["2025 DBIR: small and medium business snapshot (Verizon)", "https://www.verizon.com/business/resources/infographics/2025-dbir-smb-snapshot.pdf"],
+      ["Cyprus among EU countries least affected by ICT security incidents (Cyprus Mail, October 2025)", "https://cyprus-mail.com/2025/10/08/cyprus-among-eu-countries-least-affected-by-ict-security-incidents"],
+      ["ICT security in enterprises (Eurostat)", "https://ec.europa.eu/eurostat/statistics-explained/index.php/ICT_security_in_enterprises"],
+    ],
+  },
+  {
     slug: "website-vs-social-media",
     title: "8 in 10 Cypriot businesses use social media. Fewer than 7 in 10 have a website.",
     seoTitle: "Website or Social Media? What the Data Says for Cyprus Businesses",
