@@ -8,14 +8,14 @@ import type { Locale } from "@/lib/i18n";
 export const festiveOffer = {
   active: true,
   /** Last day of the offer (Cyprus time), also sent to search engines as priceValidUntil. */
-  until: "2027-01-06",
+  until: "2027-01-08",
   /** The moment the countdown reaches zero: end of the last day, Cyprus time. */
-  endsAt: "2027-01-06T23:59:59+02:00",
+  endsAt: "2027-01-08T23:59:59+02:00",
   label: { en: "Christmas Offer", el: "Χριστουγεννιάτικη προσφορά" },
-  ends: { en: "Offer ends Wednesday 6 January", el: "Η προσφορά λήγει την Τετάρτη 6 Ιανουαρίου" },
+  ends: { en: "Offer ends Friday 8 January", el: "Η προσφορά λήγει την Παρασκευή 8 Ιανουαρίου" },
   ribbon: {
-    en: ["Merry Christmas", "Websites from €599", "€100 off every website", "€100 to €150 off every solution", "Ends 6 January"],
-    el: ["Καλά Χριστούγεννα", "Ιστοσελίδες από 599 €", "100 € έκπτωση σε κάθε ιστοσελίδα", "100 € έως 150 € έκπτωση σε κάθε λύση", "Λήγει στις 6 Ιανουαρίου"],
+    en: ["Merry Christmas", "Websites from €599", "€100 off every website", "€100 to €150 off every solution", "Ends 8 January"],
+    el: ["Καλά Χριστούγεννα", "Ιστοσελίδες από 599 €", "100 € έκπτωση σε κάθε ιστοσελίδα", "100 € έως 150 € έκπτωση σε κάθε λύση", "Λήγει στις 8 Ιανουαρίου"],
   },
   countdown: {
     en: { title: "Offer ends in", days: "days", hours: "hours", minutes: "min", seconds: "sec" },
@@ -24,8 +24,8 @@ export const festiveOffer = {
   save: { en: "Save", el: "Κερδίζετε" },
   /** The offer card on the homepage hero, linking to pricing. */
   home: {
-    en: { ends: "Ends 6 January", lead: "Websites from", price: "€599", was: "€699", note: "€100 off every website package", cta: "See prices", left: "Ends in" },
-    el: { ends: "Λήγει 6 Ιανουαρίου", lead: "Ιστοσελίδες από", price: "599 €", was: "699 €", note: "100 € έκπτωση σε κάθε πακέτο ιστοσελίδας", cta: "Δείτε τιμές", left: "Λήγει σε" },
+    en: { ends: "Ends 8 January", lead: "Websites from", price: "€599", was: "€699", note: "€100 off every website package", cta: "See prices", left: "Ends in" },
+    el: { ends: "Λήγει 8 Ιανουαρίου", lead: "Ιστοσελίδες από", price: "599 €", was: "699 €", note: "100 € έκπτωση σε κάθε πακέτο ιστοσελίδας", cta: "Δείτε τιμές", left: "Λήγει σε" },
   },
 } as const;
 
