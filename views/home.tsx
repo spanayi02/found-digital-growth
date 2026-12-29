@@ -226,8 +226,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           <div className="project-grid">
             {deployedProjects.map((project) => (
               <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-card project-live" key={project.slug} data-motion="rise">
-                <div className="project-image-wrap" data-motion-parallax>
-                  <Image src={project.image} alt={t.work.liveAlt.replace("{name}", project.name)} fill sizes="(max-width: 900px) 100vw, 50vw" className="project-image project-image-live" />
+                <div className="project-image-wrap">
+                  <Image src={project.image} alt={t.work.liveAlt.replace("{name}", project.name)} fill sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchPriority="low" className="project-image project-image-live" />
                   <span className="concept-badge live-badge">{t.work.liveBadge}</span>
                 </div>
                 <div className="project-meta"><div><span>{project.industry}</span><h3>{project.name}</h3></div></div>
