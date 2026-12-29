@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./refine.css";
 import type { Metadata } from "next";
 import { NotFoundContent } from "@/components/state-pages";
 import { rootMetadata, SiteShell } from "@/components/site-shell";

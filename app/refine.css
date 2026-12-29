@@ -79,8 +79,7 @@ body { font-family: var(--font-plex-greek, Arial), var(--font-plex-latin, Arial)
 .home-motion-page .service-row { border-radius: 14px; }
 .home-motion-page .service-row h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .home-motion-page .service-row p { font-size: 1rem; line-height: 1.5; }
-.home-motion-page .service-row:not(:first-child) > svg:not(.service-arrow) { background: #e3ece6; color: var(--acid); }
-:root:not([data-season]) .home-motion-page .service-row:not(:first-child) > svg:not(.service-arrow) { background: #e8e6fa; }
+.home-motion-page .service-row:not(:first-child) > svg:not(.service-arrow) { background: var(--acid-tint); color: var(--acid); }
 .home-systems { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; margin-top: 88px; }
 .home-systems h3 { max-width: 13ch; margin: 0; font-size: clamp(1.8rem, 2.9vw, 2.6rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
 .home-systems-copy p { max-width: 38ch; margin: 16px 0 22px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }

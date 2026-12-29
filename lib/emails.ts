@@ -13,7 +13,7 @@ const INK = "#11110f";
 const INK_SOFT = "#56564f";
 const PAPER = "#f3f1eb";
 const ACID = "#3F35B5";
-const ACID_LIGHT = "#A29BF6";
+const BRAND_DOT = "#C8102E";
 const LINE = "#e2ded3";
 const FONT = "Arial, Helvetica, sans-serif";
 
@@ -26,7 +26,7 @@ function shell(preheader: string, content: string, lang: "en" | "el" = "en") {
   <tr><td align="center">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fffef9;border:1px solid ${LINE};border-radius:14px;overflow:hidden">
       <tr><td style="background:${INK};padding:26px 32px">
-        <span style="color:#fffef9;font-size:22px;font-weight:bold;letter-spacing:-0.5px">VISION<span style="color:${ACID_LIGHT}">.</span></span>
+        <span style="color:#fffef9;font-size:22px;font-weight:bold;letter-spacing:-0.5px">VISION<span style="color:${BRAND_DOT}">.</span></span>
       </td></tr>
       ${content}
       <tr><td style="border-top:1px solid ${LINE};padding:24px 32px;background:#fcfbf7">
