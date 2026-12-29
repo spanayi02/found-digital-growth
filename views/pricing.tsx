@@ -187,7 +187,7 @@ const el: typeof en = {
 const copy = { en, el };
 
 /** The page copy with the offer applied: offer prices shown, regular ones kept as `was`. */
-function resolved(locale: Locale) {
+export function pricingCopy(locale: Locale) {
   const t = copy[locale];
   const plans = t.plans.map((plan) => {
     if (!festiveOffer.active) return plan;
@@ -204,13 +204,13 @@ function resolved(locale: Locale) {
 }
 
 export function pricingMetadata(locale: Locale) {
-  const t = resolved(locale);
+  const t = pricingCopy(locale);
   return pageMetadata({ locale, path: "/pricing", title: t.metaTitle, description: t.metaDescription });
 }
 
 /** Every price on the page as schema.org offers, so search and AI answers can quote them exactly. */
 function pricingSchema(locale: Locale) {
-  const t = resolved(locale);
+  const t = pricingCopy(locale);
   const url = `${siteConfig.url}${localizePath(locale, "/pricing")}`;
   const provider = { "@id": `${siteConfig.url}/#business` };
   const offer = (name: string, description: string, price: string, perMonth = false) => ({
@@ -238,7 +238,7 @@ function pricingSchema(locale: Locale) {
 }
 
 export function PricingView({ locale }: { locale: Locale }) {
-  const t = resolved(locale);
+  const t = pricingCopy(locale);
   const was = (price?: string) => price ? <s className="price-was"><span className="sr-only">{t.offer.was}: </span>{price}</s> : null;
   const save = (regular: string | undefined, now: string) => regular ? <span className="save-chip">{savingLabel(locale, regular, now)}</span> : null;
   const contactPath = getDictionary(locale).pricing.contactPath;

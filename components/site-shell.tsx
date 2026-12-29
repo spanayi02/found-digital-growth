@@ -9,6 +9,7 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary } from "@/lib/dictionaries";
+import { fontVariables } from "@/lib/fonts";
 import { localeSettings, localizePath, type Locale } from "@/lib/i18n";
 import { festiveOffer } from "@/lib/offers";
 import { defaultSocialImage } from "@/lib/seo";
@@ -116,7 +117,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
   };
 
   return (
-    <html lang={localeSettings[locale].htmlLang} data-scroll-behavior="smooth" data-season={festiveOffer.active ? "xmas" : undefined} suppressHydrationWarning>
+    <html lang={localeSettings[locale].htmlLang} className={fontVariables} data-scroll-behavior="smooth" data-season={festiveOffer.active ? "xmas" : undefined} suppressHydrationWarning>
       {/* SiteShell is only ever rendered as a root layout (app/(en) and app/(el)), which is where
           Next expects <head> and beforeInteractive scripts; the lint rules can't see that. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}

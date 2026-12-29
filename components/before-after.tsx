@@ -40,7 +40,7 @@ export function BeforeAfter({ copy }: { copy: Dictionary["beforeAfter"] }) {
   return (
     <section className="compare-section section-pad">
       <div className="site-container">
-        <SectionHeading eyebrow={copy.eyebrow} title={copy.title} body={copy.body} />
+        <SectionHeading title={copy.title} body={copy.body} />
         <div className="compare-meta" aria-hidden="true">
           <span>{copy.transformation}</span>
           <span>{copy.drag}</span>

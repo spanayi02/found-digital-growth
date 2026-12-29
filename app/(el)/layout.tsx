@@ -1,4 +1,5 @@
 import "../globals.css";
+import "../refine.css";
 import { rootMetadata, SiteShell } from "@/components/site-shell";
 
 // Root layout for the Greek site under /gr (lang="el"). Moving between languages

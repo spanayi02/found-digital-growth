@@ -1,4 +1,5 @@
 import "../globals.css";
+import "../refine.css";
 import { rootMetadata, SiteShell } from "@/components/site-shell";
 
 // Root layout for the English site, served without a prefix. The Greek site has its own
