@@ -22,9 +22,13 @@
   --acid-tint: #F0EAFF;
   /* The logo: its violet on light surfaces, a brighter one on dark ones, and the intro screen. */
   --logo: #5B00FF;
-  --logo-on-dark: #8F5CFF;
+  --logo-from: #7F00FD;
+  --logo-to: #3300F7;
+  --logo-on-dark: #9A6BFF;
+  --logo-on-dark-from: #B26BFF;
+  --logo-on-dark-to: #7447FF;
   --brand-dot: var(--logo);
-  --intro: #5B00FF;
+  --intro: #FDFCFF;
   --night: #0E0B19;
   --white: #FDFCFF;
   --background: var(--paper);
@@ -38,7 +42,7 @@
   --secondary: var(--paper-deep);
   --secondary-foreground: var(--ink);
   --muted: var(--paper-deep);
-  --muted-foreground: #6C6A74;
+  --muted-foreground: #5B5965;
   --accent: var(--acid);
   --accent-foreground: var(--ink);
   --destructive: #b42318;
@@ -250,7 +254,7 @@ button { cursor: pointer; }
 .project-index { font-family: Georgia, serif; font-size: 1.3rem !important; }
 
 .compare-section { background: var(--paper-deep); }
-.compare-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #6C6A74; font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.compare-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #5B5965; font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .compare-meta span:last-child { display: flex; align-items: center; gap: 9px; }
 .compare-meta span:last-child::before { width: 28px; height: 1px; background: #98969F; content: ""; }
 .compare-mobile-toggle { display: none; }
@@ -351,10 +355,10 @@ button { cursor: pointer; }
 :root:not([data-intro="on"]) .intro { display: none; }
 /* Only transform and opacity animate, so the intro runs on the compositor and stays smooth while the main thread hydrates. */
 /* While the intro plays, the hero entrances wait for the sheet so they rise as it lifts. */
-:root[data-intro="on"] .home-motion-page .home-hero-copy > *, :root[data-intro="on"] .work-motion-page .work-page-hero .eyebrow { animation-delay: .9s; }
-:root[data-intro="on"] .home-motion-page .home-hero-copy h1, :root[data-intro="on"] .work-motion-page .work-page-hero h1 { animation-delay: 1s; }
-:root[data-intro="on"] .home-motion-page .home-hero-lead, :root[data-intro="on"] .home-motion-page .home-hero-art, :root[data-intro="on"] .work-motion-page .work-page-hero > .site-container > p:last-child { animation-delay: 1.12s; }
-:root[data-intro="on"] .home-motion-page .home-hero-actions { animation-delay: 1.24s; }
+:root[data-intro="on"] .home-motion-page .home-hero-copy > *, :root[data-intro="on"] .work-motion-page .work-page-hero .eyebrow { animation-delay: 1.3s; }
+:root[data-intro="on"] .home-motion-page .home-hero-copy h1, :root[data-intro="on"] .work-motion-page .work-page-hero h1 { animation-delay: 1.38s; }
+:root[data-intro="on"] .home-motion-page .home-hero-lead, :root[data-intro="on"] .home-motion-page .home-hero-art, :root[data-intro="on"] .work-motion-page .work-page-hero > .site-container > p:last-child { animation-delay: 1.46s; }
+:root[data-intro="on"] .home-motion-page .home-hero-actions { animation-delay: 1.56s; }
 
 .home-motion-page .home-growth-card { animation: homeCardFloat 7s ease-in-out infinite; }
 .home-motion-page .home-brand-card { animation: homeCardFloat 8s ease-in-out -2s infinite; }
@@ -990,7 +994,7 @@ button { cursor: pointer; }
 .faq-list { border-top: 1px solid var(--line); }
 .faq-list [data-slot="accordion-trigger"] { padding: 24px 0; font-size: 1rem; text-decoration: none !important; }
 .faq-list [data-slot="accordion-trigger"] > span { display: flex; gap: 20px; }
-.faq-list [data-slot="accordion-trigger"] small { color: #82818A; font-size: .58rem; }
+.faq-list [data-slot="accordion-trigger"] small { color: #686672; font-size: .58rem; }
 .faq-list [data-slot="accordion-content"] p { max-width: 680px; margin: 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; white-space: pre-line; }
 .pricing-faq .faq-list [data-slot="accordion-trigger"] { padding: 27px 0; font-size: 1.05rem; font-weight: 650; letter-spacing: -.018em; }
 .pricing-faq .faq-list [data-slot="accordion-trigger"] > span { align-items: flex-start; gap: 18px; }
@@ -1005,14 +1009,14 @@ button { cursor: pointer; }
 .founders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .founder-profile { display: flex; min-height: 400px; flex-direction: column; justify-content: flex-start; gap: 30px; padding: 35px 45px 38px 0; }
 .founder-profile + .founder-profile { border-left: 1px solid var(--line); padding-right: 0; padding-left: 45px; }
-.founder-number { color: #76757E; font-size: .65rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.founder-number { color: #625F6C; font-size: .65rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .founder-content { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; gap: 28px; }
 .founder-portrait { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper-deep); }
 .founder-portrait img { display: block; object-fit: cover; opacity: 1; visibility: visible; clip-path: none; transform: none; }
 .founder-profile h2 { margin: 0; font-size: clamp(2rem, 2.5vw, 2.7rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
 .founder-role { margin: 16px 0 26px; color: var(--acid); font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .founder-description { max-width: 460px; margin: 0 0 28px; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.7; }
-.founder-education { max-width: 460px; margin: -9px 0 28px; color: #76757E; font-size: .72rem; font-weight: 700; letter-spacing: .03em; line-height: 1.55; }
+.founder-education { max-width: 460px; margin: -9px 0 28px; color: #625F6C; font-size: .72rem; font-weight: 700; letter-spacing: .03em; line-height: 1.55; }
 .founder-profile a { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ink); padding-bottom: 6px; font-size: .83rem; font-weight: 700; }
 .founder-profile a svg { width: 16px; height: 16px; }
 
@@ -2239,7 +2243,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 
 /* ---------- Seasonal theme: Christmas across the public site (on while festiveOffer.active) ---------- */
 /* The brand purple gives way to pine green, holly red and gold; the admin keeps its usual colours. */
-:root[data-season="xmas"] { --acid: #155C3F; --acid-dark: #A3192A; --acid-light: #E9C46A; --acid-tint: #E3ECE6; --ring: #155C3F; --logo: #C8102E; --logo-on-dark: #E0243F; --intro: #0F3D2B;
+:root[data-season="xmas"] { --acid: #155C3F; --acid-dark: #A3192A; --acid-light: #E9C46A; --acid-tint: #E3ECE6; --ring: #155C3F; --logo: #C8102E; --logo-from: #DB1535; --logo-to: #A80C25; --logo-on-dark: #F0415A; --logo-on-dark-from: #F7566D; --logo-on-dark-to: #DD2744;
   --xmas-snow: radial-gradient(1.5px 1.5px at 40px 60px, #ffffffb3, transparent), radial-gradient(2.5px 2.5px at 110px 250px, #fffbe9e6, transparent), radial-gradient(3.5px 3.5px at 300px 120px, #fff, transparent), radial-gradient(1px 1px at 210px 170px, #ffffffb3, transparent), radial-gradient(2px 2px at 330px 40px, #fffbe9e6, transparent), radial-gradient(3px 3px at 80px 380px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 20px, #ffffffb3, transparent), radial-gradient(2px 2px at 260px 300px, #fffbe9e6, transparent), radial-gradient(4px 4px at 450px 330px, #fff, transparent);
   --xmas-snow-size: 300px 260px, 420px 380px, 530px 470px; }
 :root[data-season="xmas"] .admin-shell, :root[data-season="xmas"] .admin-login { --acid: #5B00FF; --acid-dark: #4300C2; --acid-light: #A78BFF; --ring: #5B00FF; }

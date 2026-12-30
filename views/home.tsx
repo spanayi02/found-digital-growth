@@ -142,7 +142,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <main className="motion-page home-motion-page">
       <PageMotion />
       <section className={`hero home-hero${festiveOffer.active ? " is-offer" : " is-brand"}`}>
-        {festiveOffer.active ? <Snowfall /> : <FallingBars />}
+        {festiveOffer.active ? <Snowfall /> : <><LogoMark className="home-hero-mark" /><FallingBars /></>}
         <div className="site-container home-hero-grid">
           <div className="home-hero-copy">
             {festiveOffer.active && <HomeOffer locale={locale} href={path("/pricing")} />}

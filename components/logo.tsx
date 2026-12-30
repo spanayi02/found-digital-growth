@@ -1,6 +1,8 @@
+import { useId } from "react";
+
 /**
  * The VISION. logo as vectors: two slanted bars that form a V, the wordmark and its dot.
- * Colours come from --logo (bars and dot) and --logo-ink (letters), so one file serves
+ * The bars and dot run from --logo-from (top) to --logo-to (bottom), so one file serves
  * light and dark backgrounds, the intro and any seasonal theme.
  */
 export const logoLeftBar = "M4.7 7.6A5 5 0 0 1 9 0L98.2 0A14 14 0 0 1 110.1 6.6L150.4 71.8A8 8 0 0 1 150.4 80.2L104.3 154.5A5 5 0 0 1 95.8 154.5Z";
@@ -15,20 +17,40 @@ const letters = [
   "M1122.7 200V20H1157.1L1263.3 149.6H1246.6V20H1287.7V200H1253.5L1147.1 70.4H1163.8V200Z",
 ];
 
-function Bars() {
-  return <><path className="logo-left" d={logoLeftBar} /><path className="logo-right" d={logoRightBar} /></>;
+/** Each logo carries its own gradient: a shared one would vanish whenever the first logo on the page is hidden. */
+function Gradient({ id, box }: { id: string; box: [number, number, number, number] }) {
+  const [x1, y1, x2, y2] = box;
+  return (
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
+      <stop className="logo-from" />
+      <stop className="logo-to" offset="1" />
+    </linearGradient>
+  );
+}
+
+function Bars({ fill }: { fill: string }) {
+  return <><path className="logo-left" d={logoLeftBar} fill={fill} /><path className="logo-right" d={logoRightBar} fill={fill} /></>;
 }
 
 export function LogoMark({ className = "" }: { className?: string }) {
-  return <svg className={`logo-mark ${className}`} viewBox="0 0 326 200" aria-hidden="true" focusable="false"><Bars /></svg>;
+  const id = useId();
+  return (
+    <svg className={`logo-mark ${className}`} viewBox="0 0 326 200" aria-hidden="true" focusable="false">
+      <Gradient id={id} box={[205, 0, 145, 200]} />
+      <Bars fill={`url(#${id})`} />
+    </svg>
+  );
 }
 
 export function Logo({ className = "" }: { className?: string }) {
+  const id = useId();
   return (
     <svg className={`logo ${className}`} viewBox="0 -2 1368 206" aria-hidden="true" focusable="false">
-      <Bars />
+      <Gradient id={id} box={[205, 0, 145, 200]} />
+      <Gradient id={`${id}-dot`} box={[1346, 144, 1332, 202]} />
+      <Bars fill={`url(#${id})`} />
       <g className="logo-word">{letters.map((d, index) => <path key={index} d={d} />)}</g>
-      <circle className="logo-dot" cx="1338.7" cy="173" r="29" />
+      <circle className="logo-dot" cx="1338.7" cy="173" r="29" fill={`url(#${id}-dot)`} />
     </svg>
   );
 }

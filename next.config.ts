@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
     // English (app/(en)) and Greek (app/(el)) have separate root layouts, so URLs that match
     // no route at all are answered by app/global-not-found.tsx.
     globalNotFound: true,
+    // The build cache can serve an old globals.css after its colours change: a preview went out with
+    // the previous palette under the new layout. A clean build takes well under a minute.
+    turbopackFileSystemCacheForBuild: false,
   },
 
   async redirects() {
