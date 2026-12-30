@@ -36,10 +36,10 @@ export interface PricingPlan {
 }
 
 const confettiColors = [
-  "#C8102E",
-  "#155C3F",
-  "#E9C46A",
-  "#FFFEF9",
+  "#5B00FF",
+  "#8F5CFF",
+  "#A78BFF",
+  "#100D1A",
 ];
 
 const toAmount = (value: string) =>

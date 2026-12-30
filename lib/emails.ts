@@ -9,12 +9,12 @@ import { callRequestService } from "@/lib/validation";
 type Payload = Record<string, unknown>;
 type Email = { subject: string; html: string; text: string };
 
-const INK = "#11110f";
-const INK_SOFT = "#56564f";
-const PAPER = "#f3f1eb";
-const ACID = "#3F35B5";
-const BRAND_DOT = "#C8102E";
-const LINE = "#e2ded3";
+const INK = "#100D1A";
+const INK_SOFT = "#56535F";
+const PAPER = "#F4F3F8";
+const ACID = "#5B00FF";
+const BRAND_DOT = "#8F5CFF";
+const LINE = "#E3E0EC";
 const FONT = "Arial, Helvetica, sans-serif";
 
 function shell(preheader: string, content: string, lang: "en" | "el" = "en") {

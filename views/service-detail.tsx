@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { PageMotion } from "@/components/page-motion";
 import { ServiceProgress } from "@/components/service-progress";
 import { PageTracker } from "@/components/analytics";
@@ -353,7 +354,7 @@ export function ServiceDetailView({ locale, slug }: { locale: Locale; slug: stri
   ] };
   return (
     <main className="motion-page service-motion-page"><PageMotion /><ServiceProgress sections={progressSections} label={getDictionary(locale).serviceProgress} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /><PageTracker event="service_view" label={getService("en", service.slug)!.title} />
-      <section id="service-overview" className="lit-hero service-lit-hero"><div className="site-container lit-hero-grid">
+      <section id="service-overview" className="lit-hero service-lit-hero"><HeroBars /><div className="site-container lit-hero-grid">
         <div><p className="eyebrow">{service.eyebrow}</p><h1>{accent && lead !== service.headline ? <>{lead} <em>{accent}</em></> : service.headline}</h1><p className="lit-hero-lead">{service.intro}</p><Link className="button button-accent button-large" href={path(custom ? "/contact?service=Lead+%26+Booking+Automation" : "/free-audit")}>{ctaLabel}<ArrowRight /></Link></div>
         <div className="service-emblem" aria-hidden="true">
           <svg viewBox="0 0 100 100"><circle className="service-emblem-ring" cx="50" cy="50" r="47" /><circle className="service-emblem-comet" cx="50" cy="50" r="47" pathLength="100" /><circle className="service-emblem-dash" cx="50" cy="50" r="37" /></svg>

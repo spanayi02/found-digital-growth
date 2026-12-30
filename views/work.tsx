@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CalendarCheck, FileText, House, MessageSquareText, Phone, ShoppingBag, Target, UtensilsCrossed } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { PageMotion } from "@/components/page-motion";
 import { ProjectCover } from "@/components/project-cover";
 import { localizePath, type Locale } from "@/lib/i18n";
@@ -109,7 +110,7 @@ export function WorkView({ locale }: { locale: Locale }) {
 
   return <main className="motion-page work-motion-page">
     <PageMotion />
-    <section className="lit-hero"><div className="site-container lit-hero-grid">
+    <section className="lit-hero"><HeroBars /><div className="site-container lit-hero-grid">
       <div className="work-hero-copy"><p className="eyebrow">{t.eyebrow}</p><h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{t.lead}</p></div>
       <div className="work-hero-stage" aria-hidden="true">
         {heroFrames.map(([key, src, coverSlug]) => <div className={`work-hero-frame work-hero-frame-${key}`} key={key}><b><i /><i /><i /></b><div><Image src={src} alt="" fill sizes="(max-width: 900px) 70vw, 40vw" quality={key === "nova" ? 90 : 75} unoptimized={key === "nova"} priority={key === "front"} />{coverSlug && <ProjectCover slug={coverSlug} />}</div></div>)}

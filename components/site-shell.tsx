@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Logo } from "@/components/logo";
 import { Analytics } from "@/components/analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { AttributionTracker } from "@/components/attribution-tracker";
@@ -165,12 +166,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
             parser executes it while React (which never runs client-rendered scripts) leaves it alone. */}
         <div className="contents" dangerouslySetInnerHTML={{ __html: `<script>${introScript}</script>` }} />
         <div className="intro" aria-hidden="true">
-          <div className="intro-word">
-            {"VISION".split("").map((letter, index) => (
-              <span key={index}>{letter}</span>
-            ))}
-            <span className="intro-dot">.</span>
-          </div>
+          <Logo />
         </div>
 
         {/* Google Tag Manager noscript */}

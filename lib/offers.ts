@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
  * Set `active` to false after the offer ends: everything falls back to the regular prices.
  */
 export const festiveOffer = {
-  active: true,
+  active: false,
   /** Last day of the offer (Cyprus time), also sent to search engines as priceValidUntil. */
   until: "2027-01-08",
   /** The moment the countdown reaches zero: end of the last day, Cyprus time. */

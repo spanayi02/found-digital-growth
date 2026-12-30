@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/logo";
 import { StartOptions } from "@/components/start-options";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -54,7 +55,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Dictionary[
     <header className="site-header">
       <div className="site-container header-inner">
         <Link className="wordmark" href={localizePath(locale, "/")} aria-label={copy.home}>
-          VISION<span>.</span>
+          <Logo />
         </Link>
         <nav className="desktop-nav" aria-label={copy.primaryNav}>
           {navigation.map((item) => (
@@ -79,7 +80,7 @@ export function SiteHeader({ locale, copy }: { locale: Locale; copy: Dictionary[
           </SheetTrigger>
           <SheetContent className="mobile-sheet" side="right">
             <SheetHeader className="mobile-sheet-header">
-              <SheetTitle className="wordmark">VISION<span>.</span></SheetTitle>
+              <SheetTitle className="wordmark"><Logo className="logo-light" /><span className="sr-only">VISION.</span></SheetTitle>
               <SheetDescription>{copy.mobileDescription}</SheetDescription>
             </SheetHeader>
             <nav className="mobile-nav" aria-label={copy.mobileNav}>

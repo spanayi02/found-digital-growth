@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { CTASection } from "@/components/cta-section";
 import { PageMotion } from "@/components/page-motion";
 import { localizePath, type Locale } from "@/lib/i18n";
@@ -84,7 +85,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
 
   return (
     <main className="motion-page services-motion-page"><PageMotion />
-      <section className="lit-hero services-lit-hero"><div className="site-container lit-hero-grid">
+      <section className="lit-hero services-lit-hero"><HeroBars /><div className="site-container lit-hero-grid">
         <div><p className="eyebrow">{t.eyebrow}</p><h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{t.lead}</p></div>
         <div className="service-orbit">
           <svg className="service-orbit-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
