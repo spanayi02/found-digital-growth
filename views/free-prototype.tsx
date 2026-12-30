@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, LayoutTemplate, MonitorSmartphone, Palette, ShieldCheck, Sparkles, Target, Users } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { FAQList } from "@/components/faq-list";
 import { PageMotion } from "@/components/page-motion";
 import { PrototypeForm } from "@/components/prototype-form";
@@ -142,7 +143,7 @@ export function FreePrototypeView({ locale }: { locale: Locale }) {
       <PageMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
 
-      <section className="lit-hero audit-lit-hero">
+      <section className="lit-hero audit-lit-hero"><HeroBars />
         <div className="site-container lit-hero-grid">
           <div>
             <p className="eyebrow">{t.eyebrow}</p>

@@ -1,0 +1,109 @@
+/* The VISION. brand: logo, page intro and the falling bars. Colours come from the tokens in
+   globals.css, so a seasonal theme recolours the logo by overriding --logo and --logo-on-dark. */
+.logo, .logo-mark { display: block; width: auto; }
+.logo { height: 26px; }
+.logo-from { stop-color: var(--logo-from); }
+.logo-to { stop-color: var(--logo-to); }
+.logo-word { fill: var(--ink); }
+.logo-light .logo-from { stop-color: var(--logo-on-dark-from); }
+.logo-light .logo-to { stop-color: var(--logo-on-dark-to); }
+.logo-light .logo-word { fill: #fff; }
+.wordmark { display: inline-flex; }
+.footer-statement .logo { height: 32px; }
+.home-screen-top .logo { height: calc(19 * var(--u)); }
+.home-brand-card { background: linear-gradient(200deg, var(--logo-from), var(--logo-to)); }
+.home-hero.is-offer .home-brand-card { background: #fff; color: var(--ink); }
+.home-brand-card .logo-mark { width: calc(96 * var(--u)); height: auto; }
+
+/* Page intro: the two bars slide in along their slant, the letters follow, and the screen
+   parts along the same slant. */
+.intro { overflow: hidden; background: none; animation: introDone 0s linear 2s both; }
+.intro::before, .intro::after { position: absolute; z-index: -1; inset: 0; content: ""; background: var(--intro); animation: introLeft .62s cubic-bezier(.77,0,.175,1) 1.36s both; }
+.intro::before { clip-path: polygon(0 0, calc(50% + 31vh + 1px) 0, calc(50% - 31vh + 1px) 100%, 0 100%); }
+.intro::after { clip-path: polygon(calc(50% + 31vh) 0, 100% 0, 100% 100%, calc(50% - 31vh) 100%); animation-name: introRight; }
+.intro .logo { width: min(72vw, 480px); height: auto; overflow: visible; animation: introLogo .3s cubic-bezier(.77,0,.175,1) 1.28s both; }
+.intro .logo-left { animation: introBarLeft .5s cubic-bezier(.23,1,.32,1) both; }
+.intro .logo-right { animation: introBarRight .5s cubic-bezier(.23,1,.32,1) .07s both; }
+.intro .logo-word path { animation: introLetterIn .42s cubic-bezier(.23,1,.32,1) both; }
+.intro .logo-word path:nth-child(1) { animation-delay: .28s; }
+.intro .logo-word path:nth-child(2) { animation-delay: .32s; }
+.intro .logo-word path:nth-child(3) { animation-delay: .36s; }
+.intro .logo-word path:nth-child(4) { animation-delay: .4s; }
+.intro .logo-word path:nth-child(5) { animation-delay: .44s; }
+.intro .logo-word path:nth-child(6) { animation-delay: .48s; }
+.intro .logo-dot { animation: introDotIn .4s cubic-bezier(.23,1,.32,1) .56s both; }
+@keyframes introBarLeft { from { opacity: 0; transform: translate(-93px, -150px); } }
+@keyframes introBarRight { from { opacity: 0; transform: translate(93px, -150px); } }
+@keyframes introLetterIn { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes introDotIn { from { opacity: 0; transform: translateY(-90px); } }
+@keyframes introLogo { to { opacity: 0; } }
+@keyframes introLeft { to { transform: translateX(calc(-50% - 32vh)); } }
+@keyframes introRight { to { transform: translateX(calc(50% + 32vh)); } }
+@keyframes introDone { to { visibility: hidden; } }
+
+/* Dark heroes. The logo's bars fall behind the content and fade out behind the text; its violet
+   lights the scene from the side of the artwork, and panels are dark glass that picks that light up. */
+.falling-bars { position: absolute; z-index: -1; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #0002 0%, #0002 42%, #000 70%); mask-image: linear-gradient(90deg, #0002 0%, #0002 42%, #000 70%); }
+.home-hero.is-brand, .lit-hero:has(> .falling-bars) { position: relative; overflow: hidden; isolation: isolate; background:
+  radial-gradient(42% 70% at 84% 28%, #6A1BFF66, transparent 72%),
+  radial-gradient(40% 60% at 62% 104%, #3300F759, transparent 72%),
+  var(--night); }
+.lit-hero:has(> .falling-bars)::before, .lit-hero:has(> .falling-bars)::after { content: none; }
+.lit-hero:has(> .falling-bars) h1 em { background: none; color: var(--acid-light); }
+.lit-hero:has(> .falling-bars) .eyebrow { color: #CFC9DE; }
+.lit-hero:has(> .falling-bars) .lit-hero-lead { color: #DDD9E8; }
+.home-hero.is-brand { color: #fff; }
+/* The mark, larger than the screen, is the hero's full-bleed picture. */
+.home-hero-mark { position: absolute; z-index: -2; top: 50%; right: max(-12vw, -220px); width: min(82vw, 1360px); height: auto; transform: translateY(-50%); -webkit-mask-image: linear-gradient(100deg, transparent 12%, #000 62%); mask-image: linear-gradient(100deg, transparent 12%, #000 62%); }
+.home-hero.is-brand .home-hero-copy h1 { font-size: clamp(3rem, 4.7vw, 4.25rem); }
+.home-hero.is-brand .home-hero-lead { margin-top: 24px; }
+.home-hero.is-brand .home-hero-actions { margin-top: 32px; }
+.home-hero.is-brand :is(.home-growth-card, .home-analytics-card) { border: 1px solid #ffffff3d; background: #150C2EA6; color: #fff; box-shadow: 0 24px 56px #07031A80, inset 0 1px 0 #ffffff4d; -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.home-hero.is-brand .home-growth-card li svg, .home-hero.is-brand .home-analytics-card svg { color: #C4AEFF; }
+.home-hero.is-brand .home-analytics-card span { color: #DDD9E8; }
+.home-hero.is-brand .home-brand-card { background: #fff; box-shadow: 0 24px 56px #07031A80; color: var(--ink); }
+.home-hero.is-brand .home-screen { border-color: #ffffff4d; box-shadow: 0 40px 88px #07031AB3; }
+.home-hero.is-brand .home-hero-grid { padding-top: 64px; }
+.home-hero.is-brand .home-hero-copy h1 { color: #fff; ; }
+.home-hero.is-brand .home-hero-copy h1 span { color: var(--logo-on-dark); }
+.home-hero.is-brand .home-hero-copy h1 em { color: var(--acid-light); }
+.home-hero.is-brand .home-hero-lead { color: #E2DEEC; }
+.home-hero.is-brand .button-dark { background: #fff; color: var(--ink); }
+.home-hero.is-brand .button-dark:hover { background: var(--acid-tint); }
+.home-hero.is-brand .button-outline { border-color: #ffffff80; color: #fff; }
+.home-hero.is-brand .button-outline:hover { border-color: #fff; background: #ffffff0d; }
+.home-hero.is-brand .home-service-index strong { color: #fff; }
+:root:not([data-season]) .header-cta { background: var(--acid); }
+:root:not([data-season]) .header-cta:hover { background: var(--acid-dark); }
+/* Text and icons on the light and dark sections carry the same contrast as the heroes. */
+:root:not([data-season]) :is(.problem-item p, .problem-section .section-body, .process-list p, .section-heading-light .section-body, .care-band p, .cta-panel p) { color: #D3CFDF; }
+:root:not([data-season]) .home-motion-page .service-row:not(:first-child) { border-color: #DDD8EC; background: #fff; }
+:root:not([data-season]) .home-motion-page .service-row:first-child { border-color: transparent; background: linear-gradient(200deg, #7F00FD, #4300C2); }
+:root:not([data-season]) .home-motion-page .service-row:first-child:hover { background: linear-gradient(200deg, #8B1AFF, #5410D6); }
+:root:not([data-season]) .home-motion-page .service-row:first-child :is(p, .service-arrow) { color: #F0EAFF; }
+:root:not([data-season]) .home-motion-page .service-row:first-child > svg:first-child { background: #fff; color: var(--acid); }
+@media (max-width: 1100px) {
+  .home-hero-mark { top: auto; right: -30vw; bottom: 0; width: 150vw; transform: none; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
+  .falling-bars { -webkit-mask-image: linear-gradient(180deg, #0003 0%, #0003 45%, #000 75%); mask-image: linear-gradient(180deg, #0003 0%, #0003 45%, #000 75%); }
+}
+@media (max-width: 760px) {
+  .logo { height: 23px; }
+  .home-hero.is-brand .home-hero-grid { padding-top: 48px; }
+  .home-hero.is-brand .home-hero-copy h1 { font-size: clamp(2.5rem, 11vw, 3.3rem); }
+}
+.mobile-sheet-header .wordmark { margin-bottom: 10px; }
+/* The logo is wider than the old wordmark, so tablets get the menu button instead of a squeezed nav. */
+@media (max-width: 960px) {
+  .desktop-nav, .header-cta { display: none; }
+  .mobile-menu-trigger { display: grid; width: 44px; height: 44px; margin-left: 0; place-items: center; }
+  .site-header .wordmark { margin-right: auto; }
+}
+.skip-link { color: #fff; }
+.about-values .eyebrow { color: #CFC9DE; }
+.compare-mobile-toggle button:not(.is-active, [aria-pressed="true"]) { color: #56535F; }
+/* Contact has no artwork, so the violet light sits behind its form. */
+:root:not([data-season]) .contact-shell { background: radial-gradient(46% 60% at 88% 22%, #6A1BFF59, transparent 72%), radial-gradient(40% 46% at 40% 104%, #3300F74D, transparent 72%), var(--night); }
+:root:not([data-season]) .contact-shell .contact-intro > p { color: #DDD9E8; }
+@media (prefers-reduced-transparency: reduce) {
+  .home-hero.is-brand :is(.home-growth-card, .home-analytics-card) { background: #1D1238; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

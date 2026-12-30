@@ -4,7 +4,7 @@ body { font-family: var(--font-plex-greek, Arial), var(--font-plex-latin, Arial)
 .motion-page :is(h1, h2) em { font-family: inherit !important; font-style: normal; }
 
 /* Header and ribbon */
-.site-header { background: #fffef9f7; }
+.site-header { background: #FDFCFFf7; }
 .header-inner { width: min(1240px, calc(100% - 64px)); height: 72px; }
 .site-header .wordmark { font-size: 1.75rem; font-weight: 700; letter-spacing: -.05em; }
 .desktop-nav a { font-size: .95rem; font-weight: 500; }
@@ -122,7 +122,7 @@ body { font-family: var(--font-plex-greek, Arial), var(--font-plex-latin, Arial)
 .contact-intro > p:not(.eyebrow) { margin-top: 24px; }
 .audit-form-grid h2 { font-size: clamp(2.3rem, 3.7vw, 3.6rem); font-weight: 600; line-height: 1.06; }
 .audit-form-grid > div:first-child > p:not(.eyebrow) { margin-top: 22px; }
-.contact-intro .eyebrow, .audit-form-grid .eyebrow { color: #aaa99f; }
+.contact-intro .eyebrow, .audit-form-grid .eyebrow { color: #A8A6AF; }
 .offer-badge { flex-wrap: nowrap; width: max-content; max-width: 100%; border-radius: 10px; font-size: .84rem; }
 .offer-badge b { flex: none; border-radius: 6px; padding: 6px 12px; font-size: .88rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 
@@ -130,7 +130,7 @@ body { font-family: var(--font-plex-greek, Arial), var(--font-plex-latin, Arial)
 .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 64px; }
 .footer-columns { grid-template-columns: 1fr 1.15fr .95fr 1.2fr; gap: 24px; }
 .footer-big-link { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
-.footer-columns h2 { color: #fffef9; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.footer-columns h2 { color: #FDFCFF; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .footer-columns a { font-size: .92rem; line-height: 1.4; }
 .footer-bottom { font-size: .88rem; letter-spacing: 0; text-transform: none; }
 
@@ -138,8 +138,8 @@ body { font-family: var(--font-plex-greek, Arial), var(--font-plex-latin, Arial)
 .cookie-banner { right: 24px; left: auto; width: min(430px, calc(100% - 48px)); flex-direction: column; align-items: stretch; gap: 14px; margin: 0; border-radius: 14px; padding: 18px 20px; }
 .cookie-banner p { font-size: .88rem; }
 .cookie-actions button { flex: 1; }
-.cookie-actions button:last-child { background: #fffef9; color: #11110f; }
-.cookie-actions button:last-child:hover { background: #e7e3da; }
+.cookie-actions button:last-child { background: #FDFCFF; color: #100F18; }
+.cookie-actions button:last-child:hover { background: #E3E1EA; }
 
 @media (max-width: 1050px) {
   .footer-top { grid-template-columns: 1fr; }

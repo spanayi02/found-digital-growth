@@ -36,10 +36,10 @@ export interface PricingPlan {
 }
 
 const confettiColors = [
-  "#C8102E",
-  "#155C3F",
-  "#E9C46A",
-  "#FFFEF9",
+  "#5B00FF",
+  "#8F5CFF",
+  "#A78BFF",
+  "#100D1A",
 ];
 
 const toAmount = (value: string) =>
@@ -133,7 +133,7 @@ export function Pricing({
             checked={showCare}
             onCheckedChange={handleToggle}
             aria-label={copy.toggle}
-            className="data-[size=default]:h-7 data-[size=default]:w-12 data-[state=unchecked]:bg-[#bdb9ae] data-[state=checked]:bg-[var(--acid)] [&_[data-slot=switch-thumb]]:!size-6 data-[state=checked]:[&_[data-slot=switch-thumb]]:!translate-x-[calc(100%-2px)]"
+            className="data-[size=default]:h-7 data-[size=default]:w-12 data-[state=unchecked]:bg-[#8F8B9E] data-[state=checked]:bg-[var(--acid)] [&_[data-slot=switch-thumb]]:!size-6 data-[state=checked]:[&_[data-slot=switch-thumb]]:!translate-x-[calc(100%-2px)]"
           />
         </Label>
 

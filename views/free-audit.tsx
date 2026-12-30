@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eye, FileText, Gauge, MapPin, MousePointerClick, Search, Smartphone, Users } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { AuditForm } from "@/components/audit-form";
 import { FAQList } from "@/components/faq-list";
 import { PageMotion } from "@/components/page-motion";
@@ -102,7 +103,7 @@ export function FreeAuditView({ locale }: { locale: Locale }) {
   const auditFaqs = t.faqs(t.reviewAreas.length);
   const structuredData = { "@context": "https://schema.org", "@graph": [{ "@type": "Offer", name: t.offerName, description: t.metaDescription, url: `${siteConfig.url}${localizePath(locale, "/free-audit")}`, price: "0", priceCurrency: "EUR", areaServed: { "@type": "Country", name: "Cyprus" }, seller: { "@id": `${siteConfig.url}/#business` } }, { "@type": "FAQPage", ...(locale === "en" ? {} : { inLanguage: locale }), mainEntity: auditFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }] };
   return <main className="audit-page motion-page"><PageMotion /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-  <section className="lit-hero audit-lit-hero"><div className="site-container lit-hero-grid"><div><p className="eyebrow">{t.eyebrow}</p><h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{t.lead}</p><p className="audit-deliverable">{t.deliverable}</p></div>
+  <section className="lit-hero audit-lit-hero"><HeroBars /><div className="site-container lit-hero-grid"><div><p className="eyebrow">{t.eyebrow}</p><h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{t.lead}</p><p className="audit-deliverable">{t.deliverable}</p></div>
     <div className="hero-panel audit-scorecard" aria-label={t.scorecardLabel}><p className="hero-panel-head"><span>{t.exampleReview}</span><span>{t.impact}</span></p>{t.examplePriorities.map(({ finding, area, impact, label }, index) => <div className="scorecard-row audit-priority" key={finding}><span>0{index + 1}</span><div><strong>{finding}</strong><small>{area}</small></div><em data-impact={impact}>{label}</em></div>)}<p className="hero-panel-foot"><span>{t.areasReviewed.replace("{count}", String(t.reviewAreas.length))}</span><strong>{t.priorities.replace("{count}", String(t.examplePriorities.length))}</strong></p></div>
   </div></section>
   <section className="audit-form-section"><div className="site-container audit-form-grid"><div data-motion="rise"><p className="eyebrow">{t.formEyebrow}</p><h2>{t.formTitle}</h2><p>{t.formBody}</p><p className="audit-alt">{t.noWebsite} <Link className="text-link" href={localizePath(locale, "/free-prototype")}>{t.prototypeLink}</Link></p></div><div className="form-panel" data-motion="rise"><AuditForm locale={locale} copy={dictionary.auditForm} formCopy={dictionary.forms} /></div></div></section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
+import { Logo } from "@/components/logo";
 import type { Dictionary } from "@/lib/dictionaries";
 import { localizePath, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
@@ -50,7 +51,7 @@ export function SiteFooter({ locale, copy, tagline }: { locale: Locale; copy: Di
             className="wordmark wordmark-light"
             href={localizePath(locale, "/")}
           >
-            VISION<span>.</span>
+            <Logo className="logo-light" /><span className="sr-only">VISION.</span>
           </Link>
 
           <p>{tagline}</p>

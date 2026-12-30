@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { BookingForm } from "@/components/booking-form";
 import { PageMotion } from "@/components/page-motion";
 import { getDictionary } from "@/lib/dictionaries";
@@ -88,7 +89,7 @@ export function BookView({ locale }: { locale: Locale }) {
     <main className="book-page motion-page">
       <PageMotion />
 
-      <section className="lit-hero audit-lit-hero">
+      <section className="lit-hero audit-lit-hero"><HeroBars />
         <div className="site-container lit-hero-grid">
           <div>
             <p className="eyebrow">{t.eyebrow}</p>

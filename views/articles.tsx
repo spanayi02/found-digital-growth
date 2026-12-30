@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { FAQList } from "@/components/faq-list";
 import { PageMotion } from "@/components/page-motion";
 import { formatArticleDate } from "@/lib/articles";
@@ -51,7 +52,7 @@ export function ArticlesView({ locale }: { locale: Locale }) {
   return (
     <main className="articles-page motion-page">
       <PageMotion />
-      <section className="lit-hero">
+      <section className="lit-hero"><HeroBars />
         <div className="site-container">
           <p className="eyebrow">{t.eyebrow}</p>
           <h1>{t.titleLead} <em>{t.titleAccent}</em></h1>
@@ -133,7 +134,7 @@ export function ArticleView({ locale, slug }: { locale: Locale; slug: string }) 
       <PageMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
 
-      <section className="lit-hero article-hero">
+      <section className="lit-hero article-hero"><HeroBars />
         <div className="site-container">
           <Link className="article-back" href={path("/articles")}><ArrowLeft aria-hidden="true" /> {t.allArticles}</Link>
           <p className="eyebrow">{article.eyebrow}</p>

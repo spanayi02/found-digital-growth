@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, ChartNoAxesColumnIncreasing, Gem, MessageSquareText, Rocket, TrendingUp, Wrench } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { PageMotion } from "@/components/page-motion";
 import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -112,7 +113,7 @@ export function AboutView({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const founders = t.founders.map((founder, index) => ({ ...founder, ...founderLinks[index] }));
   return <main className="motion-page about-motion-page"><PageMotion />
-    <section className="lit-hero about-lit-hero"><div className="site-container lit-hero-grid">
+    <section className="lit-hero about-lit-hero"><HeroBars /><div className="site-container lit-hero-grid">
       <div><p className="eyebrow">{t.eyebrow}</p><h1 id="founders-heading">{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{t.lead}</p></div>
       <div className="founder-stage">{founders.map((founder) => <figure className="founder-hero-card" key={founder.image}><div className="founder-hero-photo"><Image src={founder.image} alt={`${founder.name}, ${founder.role}`} fill unoptimized sizes="(max-width: 900px) 45vw, 260px" priority /></div><figcaption><strong>{founder.name}</strong><span>{founder.role.split(" · ").slice(1).join(" · ")}</span></figcaption></figure>)}</div>
     </div></section>

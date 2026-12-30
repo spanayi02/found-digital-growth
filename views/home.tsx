@@ -6,6 +6,8 @@ import { CTASection } from "@/components/cta-section";
 import { HomeOffer } from "@/components/home-offer";
 import { PageMotion } from "@/components/page-motion";
 import { SectionHeading } from "@/components/section-heading";
+import { FallingBars } from "@/components/falling-bars";
+import { Logo, LogoMark } from "@/components/logo";
 import { Snowfall } from "@/components/snowfall";
 import { getDictionary } from "@/lib/dictionaries";
 import { festiveOffer } from "@/lib/offers";
@@ -17,7 +19,6 @@ import { pricingCopy } from "@/views/pricing";
 const en = {
   metaTitle: "VISION. | Website Design & Local SEO in Cyprus",
   metaDescription: "Websites designed and built in Cyprus to bring you enquiries: web design, local SEO, Google Business Profile and ongoing care. Free website audit.",
-  eyebrow: "Digital experiences",
   titleLead: "Built with clarity",
   titleAccent: "Designed for what’s next.",
   lead: "Websites, e-shops, booking systems and IT for businesses in Cyprus. We design them, build them and keep them running.",
@@ -71,7 +72,6 @@ const en = {
 const el: typeof en = {
   metaTitle: "Κατασκευή Ιστοσελίδων & SEO στην Κύπρο | VISION.",
   metaDescription: "Η VISION. δημιουργεί σύγχρονες, επαγγελματικές ιστοσελίδες για επιχειρήσεις στην Κύπρο. Ανακαλύψτε υπηρεσίες web design, SEO και ψηφιακής ανάπτυξης.",
-  eyebrow: "Ψηφιακές εμπειρίες",
   titleLead: "Χτισμένο με σαφήνεια",
   titleAccent: "Σχεδιασμένο για ό,τι έρχεται.",
   lead: "Ιστοσελίδες, e-shops, συστήματα κρατήσεων και IT για επιχειρήσεις στην Κύπρο. Τα σχεδιάζουμε, τα κατασκευάζουμε και τα κρατάμε σε λειτουργία.",
@@ -141,13 +141,11 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <main className="motion-page home-motion-page">
       <PageMotion />
-      <section className={`hero home-hero${festiveOffer.active ? " is-offer" : ""}`}>
-        {festiveOffer.active && <Snowfall />}
+      <section className={`hero home-hero${festiveOffer.active ? " is-offer" : " is-brand"}`}>
+        {festiveOffer.active ? <Snowfall /> : <><LogoMark className="home-hero-mark" /><FallingBars /></>}
         <div className="site-container home-hero-grid">
           <div className="home-hero-copy">
-            {festiveOffer.active
-              ? <HomeOffer locale={locale} href={path("/pricing")} />
-              : <p className="home-hero-eyebrow">{t.eyebrow}</p>}
+            {festiveOffer.active && <HomeOffer locale={locale} href={path("/pricing")} />}
             <h1>{t.titleLead}<span>.</span><br /><em>{t.titleAccent}</em></h1>
             <p className="home-hero-lead">{t.lead}</p>
             <div className="home-hero-actions">
@@ -158,11 +156,11 @@ export function HomeView({ locale }: { locale: Locale }) {
           <div className="home-hero-art" aria-label={t.artLabel}>
             <div className="home-growth-card" aria-hidden="true"><strong>{t.coverCard.title}</strong><ul>{t.coverCard.items.map((item) => <li key={item}><Check />{item}</li>)}</ul></div>
             <div className="home-screen" aria-hidden="true">
-              <div className="home-screen-top"><b>VISION<span>.</span></b>{t.screen.nav.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="home-screen-top"><Logo className="logo-light" />{t.screen.nav.map((item) => <span key={item}>{item}</span>)}</div>
               <div className="home-screen-image"><Image src="/images/home-hero-architecture.webp" alt="" fill sizes="(max-width: 760px) 90vw, 650px" priority /></div>
               <div className="home-screen-copy"><p>{t.screen.title}</p><small>{t.screen.body}</small></div>
             </div>
-            <div className="home-brand-card" aria-hidden="true"><strong>v<span>.</span></strong><small>{t.brandCard[0]}<br />{t.brandCard[1]}</small></div>
+            <div className="home-brand-card" aria-hidden="true"><LogoMark /><small>{t.brandCard[0]}<br />{t.brandCard[1]}</small></div>
             <div className="home-analytics-card" aria-hidden="true"><strong>{t.analyticsCard[0]}</strong><svg viewBox="0 0 230 62" preserveAspectRatio="none"><path d="M0 52 C22 50 27 36 43 41 S72 52 89 30 S116 43 132 29 S157 37 173 15 S205 29 230 5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg><span>{t.analyticsCard[1]}</span></div>
           </div>
           <div className="home-service-index" aria-label={t.serviceIndexLabel}>

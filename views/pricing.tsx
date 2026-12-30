@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, CalendarClock, ChefHat, LayoutDashboard, PencilLine, Receipt, ShoppingBag, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { HeroBars } from "@/components/hero-bars";
 import { Pricing, type PricingPlan } from "@/components/blocks/pricing";
 import { localizePath } from "@/lib/i18n";
 import { festiveOffer, priced, savingLabel } from "@/lib/offers";
@@ -244,7 +245,7 @@ export function PricingView({ locale }: { locale: Locale }) {
   const contactPath = getDictionary(locale).pricing.contactPath;
   return <main className="motion-page pricing-motion-page"><PageMotion /><PageTracker event="pricing_view" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema(locale)).replace(/</g, "\\u003c") }} />
-    <section className={`lit-hero pricing-lit-hero${festiveOffer.active ? " is-offer" : ""}`}><div className="site-container lit-hero-grid">
+    <section className={`lit-hero pricing-lit-hero${festiveOffer.active ? " is-offer" : ""}`}><HeroBars /><div className="site-container lit-hero-grid">
       <div>{festiveOffer.active ? <p className="offer-badge"><b>{festiveOffer.label[locale]}</b><span>{festiveOffer.ends[locale]}</span></p> : <p className="eyebrow">{t.eyebrow}</p>}<h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{festiveOffer.active ? t.offer.lead : t.lead}</p>{festiveOffer.active && <OfferCountdown endsAt={festiveOffer.endsAt} labels={festiveOffer.countdown[locale]} />}</div>
       <div className="price-summary">
         <div className="price-summary-head"><span>{t.summary.head}</span><span>{t.summary.setup}</span><span>{t.summary.care}</span></div>
